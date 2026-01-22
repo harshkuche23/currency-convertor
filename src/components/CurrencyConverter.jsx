@@ -9,6 +9,15 @@ function CurrencyConverter() {
     const [fromCurrency, setFromCurrency] = useState('USD');
     const [toCurrency, setToCurrency] = useState('INR');
     const [convertedAmount, setConvertedAmount] = useState(0);
+    const [currentTime, setCurrentTime] = useState(new Date().toLocaleTimeString());
+
+    // Live clock effect
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setCurrentTime(new Date().toLocaleTimeString());
+        }, 1000);
+        return () => clearInterval(timer);
+    }, []);
 
     // Convert whenever relevant state changes
     useEffect(() => {
@@ -67,7 +76,7 @@ function CurrencyConverter() {
 
             <div className="exchange-info">
                 <p>1 {fromCurrency} = {(rates[toCurrency] / rates[fromCurrency]).toFixed(4)} {toCurrency}</p>
-                <p className="last-updated">Last updated: {lastUpdated}</p>
+                <p className="last-updated">Local Time: {currentTime}</p>
             </div>
         </div>
     );
